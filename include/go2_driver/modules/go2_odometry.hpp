@@ -22,6 +22,7 @@
 
 #include <nav_msgs/msg/odometry.hpp>
 #include <geometry_msgs/msg/transform_stamped.hpp>
+#include <unitree_go/msg/sport_mode_state.hpp>
 
 #include "tf2_ros/transform_broadcaster.h"
 
@@ -48,6 +49,9 @@ private:
   void publish_odometry(const nav_msgs::msg::Odometry::SharedPtr msg);
 
   rclcpp::Subscription<nav_msgs::msg::Odometry>::SharedPtr odom_sub_;
+  // Height of base_link over the floor, from the sport mode while it says it
+  rclcpp::Subscription<unitree_go::msg::SportModeState>::SharedPtr sport_sub_;
+  double base_height_{0.32};
 
   rclcpp_lifecycle::LifecyclePublisher<nav_msgs::msg::Odometry>::SharedPtr odom_pub_;
 
